@@ -7,13 +7,13 @@ import java.util.Random;
 public class MiscUtils {
 
     /**
-     * Check if the game should spawn a new invader.
+     * Check if the game should spawn a new object.
      *
-     * @param invRate The rate of invader spawn.
-     * @return true if the game should spawn a new invader, false otherwise.
+     * @param invRate The rate of object spawn.
+     * @return true if the game should spawn a new object, false otherwise.
      */
     public static boolean canSpawn(int invRate) {
-        int rnd = new Random().nextInt(1000) + 1; // Random delay between 1 and 10 seconds
+        int rnd = new Random().nextInt(1000) + 1;
         return rnd % invRate == 0;
     }
 

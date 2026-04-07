@@ -68,7 +68,7 @@ public class GamePlayScreen {
         // read game objects from file and weather file and populate the game objects and weather
         // conditions
         ArrayList<String[]> lines =
-                IOUtils.readCommaSeperatedFile(gameProps.getProperty("gamePlay.objectsFile"));
+                IOUtils.readCommaSeparatedFile(gameProps.getProperty("gamePlay.objectsFile"));
 
         loadWeatherConditions();
         populateGameObjects(lines);
@@ -188,7 +188,7 @@ public class GamePlayScreen {
     /** Load weather conditions from the weather file. */
     private void loadWeatherConditions() {
         ArrayList<String[]> weatherData =
-                IOUtils.readCommaSeperatedFile(GAME_PROPS.getProperty("gamePlay.weatherFile"));
+                IOUtils.readCommaSeparatedFile(GAME_PROPS.getProperty("gamePlay.weatherFile"));
         for (String[] line : weatherData) {
             String condition = line[0];
             int startFrame = Integer.parseInt(line[1]);

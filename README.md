@@ -1,6 +1,6 @@
 # Shadow Taxi
 
-A 2D taxi driving game built in Java using the [Bagel](https://gitlab.eng.unimelb.edu.au/emcmurtry/bagel-public) (Basic Academic Game Engine Library) framework. Drive a taxi, pick up passengers, complete trips, and earn money while dodging enemy cars and environmental hazards.
+A 2D taxi driving game built in Java using the [Bagel](https://gitlab.eng.unimelb.edu.au/emcmurtry/bagel-public) (Basic Academic Game Engine Library) engine. Drive a taxi, pick up passengers, complete trips, and earn money while dodging enemy cars and environmental hazards.
 
 ## Gameplay
 

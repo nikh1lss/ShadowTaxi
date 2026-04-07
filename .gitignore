@@ -1,0 +1,23 @@
+  # Compiled class files
+  *.class
+
+  # Package files
+  *.jar
+  *.war
+  *.ear
+
+  # Build output
+  out/
+  build/
+  target/
+
+  .idea/
+  *.iml
+  .settings/
+  .project
+  .classpath
+  *.swp
+
+  # OS files
+  .DS_Store
+  Thumbs.db

@@ -4,9 +4,12 @@ import java.util.Properties;
 
 public class ShadowTaxi extends AbstractGame {
 
+    private enum GameState { HOME, PLAYER_INFO, GAMEPLAY, GAME_END }
+
     private final Properties GAME_PROPS;
     private final Properties MESSAGE_PROPS;
 
+    private GameState state;
     private HomeScreen homeScreen;
     private GamePlayScreen gamePlayScreen;
     private PlayerInfoScreen playerInfoScreen;
@@ -21,6 +24,7 @@ public class ShadowTaxi extends AbstractGame {
         this.GAME_PROPS = gameProps;
         this.MESSAGE_PROPS = messageProps;
 
+        state = GameState.HOME;
         homeScreen = new HomeScreen(GAME_PROPS, MESSAGE_PROPS);
     }
 
@@ -36,37 +40,41 @@ public class ShadowTaxi extends AbstractGame {
             Window.close();
         }
 
-        // render the home screen
-        if (gamePlayScreen == null && playerInfoScreen == null && gameEndScreen == null) {
-            // if the user click ENTER button when in the Home Screen, generate the player info
-            // screen
-            if (homeScreen.update(input)) {
-                playerInfoScreen = new PlayerInfoScreen(GAME_PROPS, MESSAGE_PROPS);
-            }
-        } else if (playerInfoScreen != null && gamePlayScreen == null && gameEndScreen == null) {
-            // if the user selects to start the game, generate a new game play screen
-            if (playerInfoScreen.update(input)) {
-                gamePlayScreen =
-                        new GamePlayScreen(
-                                GAME_PROPS, MESSAGE_PROPS, playerInfoScreen.getPlayerName());
-                playerInfoScreen = null;
-            }
-        } else if (playerInfoScreen == null && gamePlayScreen != null && gameEndScreen == null) {
-            // if the game is over or the level is completed, generate new game end screen
-            if (gamePlayScreen.update(input)) {
-                boolean isWon = gamePlayScreen.isLevelCompleted();
+        switch (state) {
+            case HOME:
+                if (homeScreen.update(input)) {
+                    playerInfoScreen = new PlayerInfoScreen(GAME_PROPS, MESSAGE_PROPS);
+                    state = GameState.PLAYER_INFO;
+                }
+                break;
 
-                gameEndScreen = new GameEndScreen(GAME_PROPS, MESSAGE_PROPS);
-                gameEndScreen.setIsWon(isWon);
+            case PLAYER_INFO:
+                if (playerInfoScreen.update(input)) {
+                    gamePlayScreen =
+                            new GamePlayScreen(
+                                    GAME_PROPS, MESSAGE_PROPS, playerInfoScreen.getPlayerName());
+                    playerInfoScreen = null;
+                    state = GameState.GAMEPLAY;
+                }
+                break;
 
-                gamePlayScreen = null;
-            }
-        } else if (playerInfoScreen == null && gamePlayScreen == null && gameEndScreen != null) {
-            if (gameEndScreen.update(input)) {
-                gamePlayScreen = null;
-                playerInfoScreen = null;
-                gameEndScreen = null;
-            }
+            case GAMEPLAY:
+                if (gamePlayScreen.update(input)) {
+                    boolean isWon = gamePlayScreen.isLevelCompleted();
+                    gameEndScreen = new GameEndScreen(GAME_PROPS, MESSAGE_PROPS);
+                    gameEndScreen.setIsWon(isWon);
+                    gamePlayScreen = null;
+                    state = GameState.GAME_END;
+                }
+                break;
+
+            case GAME_END:
+                if (gameEndScreen.update(input)) {
+                    gameEndScreen = null;
+                    homeScreen = new HomeScreen(GAME_PROPS, MESSAGE_PROPS);
+                    state = GameState.HOME;
+                }
+                break;
         }
     }
 

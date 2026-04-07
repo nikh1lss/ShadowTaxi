@@ -104,7 +104,7 @@ public class GameEndScreen {
      * @param filename The name of the file to read the scores from.
      */
     public void populateScores(String filename) {
-        ArrayList<String[]> data = IOUtils.readCommaSeperatedFile(filename);
+        ArrayList<String[]> data = IOUtils.readCommaSeparatedFile(filename);
         scores = new Score[data.size()];
 
         int scoreIdx = 0;

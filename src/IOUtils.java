@@ -10,7 +10,7 @@ public class IOUtils {
      * @param file: the path to the CSV file
      * @return ArrayList<String[]>. Each String[] array represents elements in a single line in the CSV file
      */
-    public static ArrayList<String[]> readCommaSeperatedFile(String file) {
+    public static ArrayList<String[]> readCommaSeparatedFile(String file) {
         ArrayList<String[]> lines = new ArrayList<>();
         try {
             BufferedReader reader = new BufferedReader(new FileReader(file));
